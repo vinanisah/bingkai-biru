@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bingkai Biru · Studio Recap Vina</title>
+<meta name="theme-color" content="#e2efff"><meta name="description" content="Susun foto dan video menjadi recap dengan musik, efek per foto, dan sinkronisasi ketukan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 52 52' aria-hidden='true' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='4' y='8' width='36' height='39' rx='9' fill='%237bb9ff' transform='rotate(-13 22 27)'/%3E%3Cg transform='rotate(8 28 25)'%3E%3Crect x='10' y='4' width='38' height='42' rx='9' fill='%23174ee1' stroke='%23eff7ff' stroke-width='2.5'/%3E%3Ccircle cx='35' cy='15' r='4.4' fill='%23ffdd94'/%3E%3Cpath fill='%239de6ff' d='M14 28l9-11 9 11 6-6 6 8v7H14z'/%3E%3Cpath fill='%23fff' d='M14 29c10-7 19 10 30 0v8q0 4-4 4H18q-4 0-4-4z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="./studio-af5ead82eb48.css"></head>
+<body>
+<main>
+<header class="row">
+<div class="brand"><svg viewBox="0 0 52 52" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="8" width="36" height="39" rx="9" fill="#7bb9ff" transform="rotate(-13 22 27)"/><g transform="rotate(8 28 25)"><rect x="10" y="4" width="38" height="42" rx="9" fill="#174ee1" stroke="#eff7ff" stroke-width="2.5"/><circle cx="35" cy="15" r="4.4" fill="#ffdd94"/><path fill="#9de6ff" d="M14 28l9-11 9 11 6-6 6 8v7H14z"/><path fill="#fff" d="M14 29c10-7 19 10 30 0v8q0 4-4 4H18q-4 0-4-4z"/></g></svg><strong>Bingkai <em>Biru</em></strong><span>Studio Recap Vina</span></div>
+<div class="draftBar">
+<div id="draftLight" data-mode="busy" role="status"><span id="draftMessage">Membuka proyek…</span></div>
+<button id="projectMenu" aria-expanded="false" aria-controls="projectBody"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 11h18"/></svg> Proyek <span>⌄</span></button>
+</div>
+</header>
+<div id="draftNotice" role="alert" hidden></div>
+<section id="projectBody" hidden>
+<div class="projectCopy">
+<b>Proyek di perangkat ini</b>
+<small id="projectInfo">Satu proyek terakhir akan terbuka otomatis di profil browser ini.</small>
+<small id="projectHelp">Buka lagi tautan ini di browser yang sama. Untuk melanjutkan di HP atau laptop lain, pindahkan file .recap lewat Cadangkan proyek dan Buka cadangan. Hindari mode samaran.</small>
+</div>
+<div class="projectActions">
+<button id="saveNow">Simpan sekarang</button>
+<button id="backupDraft">Cadangkan proyek</button>
+<button id="loadBackup">Buka cadangan</button>
+<button id="resetProject">Proyek baru</button>
+<input type="file" hidden id="projectFile">
+</div>
+<small id="backupInfo">Cadangan .recap memuat foto, video, musik, font, dan pengaturan. Simpan di tempat pribadi.</small>
+</section>
+
+<div id="mobileTabs" aria-label="Tampilan studio"><button id="editorTab" aria-pressed="true">Editor</button><button id="previewTab" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg> Pratinjau</button></div>
+<article>
+<section id="drop">
+<h1>Ceritamu dalam <em>irama.</em></h1>
+<p>Rangkai foto dan video mengikuti ketukan lagu favoritmu.</p>
+<fieldset id="options">
+<input hidden multiple type="file" id="files" accept="image/*,video/*,.mp4,.m4v,.webm,.mov,.mkv">
+<button id="add">Pilih foto & video</button>
+<div id="list" aria-label="Urutan foto dan video"></div>
+<div class="row" id="tools"><b id="count">0 foto</b><button id="arrange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z"/></svg>Atur urutan</button><button id="sort">Urut nama</button><button id="mix">Acak urutan</button><button id="clearAll">Kosongkan</button></div>
+<small id="photoHint">Bisa juga seret beberapa foto sekaligus ke sini.</small>
+<nav id="tabs" aria-label="Pengaturan album">
+<button data-panel="effects" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M9 3v4m7 3v4m-6 3v4"/></svg>Efek</button>
+<button data-panel="layout" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM11 4v16m0-8h10"/></svg>Tata letak</button>
+<button data-panel="texts" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3M12 4v16m-4 0h8"/></svg>Teks</button>
+<button data-panel="audio" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12M9 17a3 3 0 1 1-3-3h3m11 1a3 3 0 1 1-3-3h3"/></svg>Musik</button>
+</nav>
+<button hidden id="timingLink"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></svg><span id="syncSummary"></span></button>
+<div id="effects" class="panel">
+<label for="fit">Bingkai foto & video</label>
+<select id="fit"><option value="auto">Adaptif · kurangi potongan</option><option value="whole">Tampil utuh · tanpa potong</option><option value="fill">Penuhi bingkai</option></select>
+<small id="fitHelp"></small>
+<div class="pair">
+<div><label for="motion">Zoom halus</label><select id="motion">
+<option value="0">Tanpa zoom</option><option value="5">1 dari 5</option><option value="4" selected>1 dari 4</option><option value="3">1 dari 3</option><option value="2">1 dari 2</option><option value="1">Semua</option>
+</select></div>
+<div><label for="arrival">Animasi masuk</label><select id="arrival">
+<optgroup label="Acak sebagian">
+<option value="mix5">Acak · 1 dari 5</option><option value="mix3" selected>Acak · 1 dari 3</option><option value="mix2">Acak · 1 dari 2</option></optgroup>
+<optgroup label="Satu gaya untuk semua" id="moves"></optgroup></select></div>
+</div>
+<div class="shuffle row"><div><b id="stats">Efek acak sebagian</b><small id="shuffleNote">Foto lainnya langsung muncul.</small></div>
+<button id="reroll" title="Acak gerakan tanpa mengubah urutan foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-5q2-3 4-3h3m-3-3 3 3-3 3"/></svg>Acak efek</button></div>
+<details><summary>Intensitas zoom</summary><label class="row" for="power">Besar gerakan zoom<output id="powerTxt">9%</output></label>
+<input type="range" id="power" value="9" min="3" max="24"></details>
+</div>
+<div id="layout" class="panel" hidden>
+<label for=styleMode>Tampilan</label><select id=styleMode><option value=9>Tumpuk beruntun · referensi Vina</option><option value=10>Galeri kertas · kartu bertumpuk</option><option value=11>Foto lebar · bingkai bergantian</option><option value=0>Kolase dinamis · 10 komposisi</option><option value=3>Tumpuk 3 foto</option><option value=4>Tumpuk 4 foto</option><option value=1>Layar penuh</option></select>
+
+<label class="row" for="speed"><span id="timingLabel">Jeda antarfoto</span> <output id="interval"></output></label><input id="speed" type="range" min="0.2" max="2" step="0.01" value="0.46">
+<div class="row" id="syncedLayout" hidden><small>Musik mengatur waktu pergantian.</small><button id="goMusic">Atur beat</button></div>
+<div id="rolling"><div id="defaultRhythm">
+<label><input id="rhythm" type="checkbox" checked> Gunakan pola rekaman 15 detik</label>
+<small>Matikan untuk menyamakan jeda antar­foto.</small>
+</div><label class="row" for="stackScale">Ukuran tumpukan <output id="scaleTxt">100%</output></label><input type="range" min="70" max="125" id="stackScale" value="100">
+</div>
+<label for="edge">Tepi foto</label><select id="edge"><option value="0">Tanpa garis</option><option value="1">Putih tipis</option><option value="2">Film hitam</option></select>
+<label><input id="decor" type="checkbox"> Aksen bintang dan nomor urut</label>
+<label><input id="paper" type="checkbox" checked> Bingkai kertas pada beberapa foto</label>
+<label><input id="rotate" type="checkbox" checked> Kemiringan ringan jika gaya mendukung</label>
+</div>
+<div id="texts" class="panel" hidden>
+<div class="pair"><div><label for="titleText">Judul pembuka</label><input id="titleText" maxlength="24" type="text" value="2026"></div>
+<div><label for="caption">Teks selingan</label><input id="caption" maxlength="28" type="text" value="# memories"></div></div>
+<label for="ending">Teks penutup</label><input type="text" id="ending" maxlength="30" value="Terima kasih, 2026">
+<small>Kosongkan kolom untuk menyembunyikan teks.</small>
+<label for="font">Font album</label>
+<div class="row"><select id="font"></select><button id="addFont">＋ Font</button><input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" hidden></div>
+<div id="fontDemo" aria-label="Contoh font"></div><small id="fontNote">Pilih font bawaan atau tambahkan font dari perangkatmu.</small>
+</div>
+<div id="audio" class="panel" hidden><label for=music>Musik latar atau audio dari video</label><div class=row><input hidden id=music type=file accept="audio/*,video/*,.mp4,.mov,.mkv,.webm,.m4a"><button id=pick>♫ Pilih lagu / video</button><small id=audioName>Tanpa musik</small><button id=removeAudio hidden>×</button></div>
+<small id="musicNote">Pilih lagu atau ambil audio dari video. Ketukan musik akan dideteksi otomatis di perangkatmu.</small><div id=sound hidden><div id="beatPanel">
+<div class="row beatHeading"><label for="autoBeat"><input type="checkbox" id="autoBeat">Ikuti beat musik</label><b id="beatBadge"></b></div>
+<div id="beatOptions">
+<label for="beatEvery" class="row">Pergantian foto <output id="beatEstimate"></output></label>
+<select id="beatEvery" aria-describedby="beatHelp"></select>
+<small id="beatHelp"></small>
+<label class="followClips"><input id="videoBeat" type="checkbox"> Samakan jeda video dengan foto</label>
+<small id="videoBeatHint"></small>
+<details><summary>Geser waktu pergantian</summary>
+<label for="beatNudge" class="row">Koreksi waktu <output id="nudgeText">0 ms</output></label>
+<input type="range" id="beatNudge" min="-180" max="180" step="5" value="0">
+<div class="row"><small>Lebih awal</small><button id="nudgeZero">Reset</button><small>Lebih lambat</small></div>
+</details>
+</div>
+<small id="syncAdvice"></small>
+</div>
+<label class="row" for="volume">Volume musik <output id="volText">100%</output></label><input type="range" id="volume" min="0" max="100" value="100"><canvas id=wave width=800 height=96></canvas><label class=row>Mulai lagu dari <output id=offsetLabel></output></label><input id=offset type=range min=0 step=.01 value=0>
+<div class=row><button id=wav>Unduh audio WAV</button><button id=tap>Ketuk tempo</button></div>
+<button hidden id="tapReset">Kembali ke beat otomatis</button><small id=tempo>Ketuk 4 kali mengikuti lagu untuk menyamakan jeda foto.</small>
+<label><input id=loop checked type=checkbox> Ulangi jika musik lebih pendek</label></div>
+</div>
+<div class="exportArea"><label for=res>Kualitas video</label><select id=res><option value=720>HD · 720 × 1280</option><option value=1080>Full HD · 1080 × 1920</option></select>
+<button id=export disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg>Ekspor video</button></div></fieldset><div class="exportInfo">
+<small id=status role=status>Simpan otomatis aktif di browser ini.</small><progress hidden id=progress></progress><button hidden id=cancel>Batalkan ekspor</button> <a hidden id=download>Unduh video</a>
+</div>
+</section>
+<aside>
+<div class="row topbar"><b>PRATINJAU</b><small id="size">9 : 16 • 720 × 1280</small><button id="view" aria-label="Layar penuh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5M16 4h5v5M3 15v5h5m8 0h5v-5"/></svg>Perbesar</button></div>
+<canvas width="720" height="1280" id="c" aria-label="Pratinjau video vertikal"></canvas>
+<div class="transport">
+<input id="seek" aria-label="Posisi video" type="range" min="0" max="1" step=".01" value="0" disabled>
+<div class="row controls"><button id="play" disabled>▷ Putar</button><small id="time">0,00 / 0,00 dtk</small></div>
+<div id="steps" hidden>
+<div class="row"><button id="prev" aria-label="Sebelumnya">‹</button><button id="editFoto">Atur foto aktif</button><button id="next" aria-label="Selanjutnya">›</button></div>
+<small id="activeInfo"></small>
+</div>
+<div id="previewBottom"><small id="beatReadout" hidden></small><button id="reloadPreview" hidden>Muat ulang pratinjau</button></div><small id="tips">Pilih foto atau video untuk melihat pratinjau albummu.</small>
+</div>
+</aside>
+</article>
+</main>
+<dialog id="focusBox" aria-labelledby="photoTitle">
+<div class="row dialogHead"><h2 id="photoTitle">Atur foto</h2><button id="ok">Selesai ✓</button></div>
+<nav id="editModes" aria-label="Alat edit media">
+<button id="editBasic" aria-pressed="true" aria-controls="editDetails">Edit</button>
+<button id="editCrop" aria-pressed="false" aria-controls="cropControls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v15a2 2 0 0 0 2 2h15M2 5h15a2 2 0 0 1 2 2v15"/></svg>Crop &amp; zoom</button>
+<button id="editOrder" aria-pressed="false" aria-controls="orderDesk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z"/></svg>Pindah urutan</button>
+</nav>
+<div id="cropControls" hidden>
+<div class="cropStage" id="cropStage">
+<div id="cropSurface" tabindex="0" role="group" aria-label="Geser gambar dengan jari, tetikus, atau tombol arah" aria-describedby="cropTip">
+<canvas id="cropCanvas" width="540" height="540"></canvas>
+<div class="guides"></div>
+</div>
+</div>
+<div class="cropSide">
+<div class="row"><label for="zoom">Ukuran gambar</label><output id="zTxt" for="zoom">100%</output></div>
+<div class="zoomBar"><button id="shrink" aria-label="Perkecil gambar">−</button><input id="zoom" type="range" min="25" max="400" step="1" value="100"><button id="grow" aria-label="Perbesar gambar">+</button></div>
+<div class="cropPresets"><button id="cropFit">Tampil utuh</button><button id="cropFill">Penuhi bingkai</button></div>
+<small id="cropTip">Seret gambar untuk menggeser. Cubit dengan dua jari atau pakai tombol − dan +.</small>
+<small id="cropNote"></small>
+<div class="cropFooter"><button id="cropCenter">Tengahkan</button><button id="cropReset">Reset crop</button></div>
+<button class="seeResult" id="cropPreview">Lihat hasil di album</button>
+</div>
+</div>
+<div id="orderDesk" hidden>
+  <div class="workBar">
+    <div class="selectionTools" id="selectionTools">
+      <button id="selectGroup" aria-pressed="false" aria-controls="orderGrid"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="3"/><path d="m10 10 3 3 5-6M3 8v10a3 3 0 0 0 3 3h10"/></svg><span>Pilih beberapa</span></button>
+      <button id="selectEvery" hidden>Pilih semua</button>
+      <button id="cutGroup" aria-keyshortcuts="Control+x Meta+x" title="Potong pilihan (Ctrl+X)"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 13 13M8 16 21 3"/></svg>Potong</button>
+      <button id="groupEdit" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M9 3v4m7 3v4m-6 3v4"/></svg><span>Durasi &amp; efek</span></button>
+      <button id="deleteOrder"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7"/></svg><span>Hapus foto</span></button>
+    </div>
+    <div id="pasteBar" hidden>
+      <button id="stopCut">Batal</button>
+      <select id="pasteSide" aria-label="Letak tempel"><option value="before">Sebelum</option><option value="after">Sesudah</option></select>
+      <strong id="pastePoint">Pilih tujuan</strong>
+      <button id="pasteGroup" aria-keyshortcuts="Control+v Meta+v" title="Tempel pilihan (Ctrl+V)">Tempel</button>
+      <button id="pasteEnd">Tempel di akhir</button>
+    </div>
+    <div class="deskTools">
+      <div class="historyTools">
+        <button id="undoOrder" aria-label="Urungkan" title="Urungkan (Ctrl+Z)" aria-keyshortcuts="Control+z Meta+z"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h10q8 0 8 9"/></svg><span>Urungkan</span></button>
+        <button id="redoOrder" aria-label="Ulangi" title="Ulangi (Ctrl+Y)" aria-keyshortcuts="Control+y Control+Shift+z"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 4 6 6-6 6m6-6H11q-8 0-8 9"/></svg><span>Ulangi</span></button>
+      </div>
+      <div class="gridSize">
+        <button id="smallGrid" aria-label="Perkecil thumbnail" title="Perkecil thumbnail">−</button>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+        <button id="largeGrid" aria-label="Perbesar thumbnail" title="Perbesar thumbnail">+</button>
+      </div>
+    </div>
+  </div>
+  <div class="orderStatus"><small id="orderMessage" role="status"></small></div>
+  <div id="orderGrid" role="group" aria-label="Urutan media" aria-describedby="orderTip"></div>
+  <div class="moveTarget" id="moveGroup">
+    <div class="moveTo"><img id="movingThumb" alt=""><label id="moveToText" for="moveNumber">Pindah ke nomor</label><input type="number" inputmode="numeric" id="moveNumber" min="1" step="1"><button id="moveMedia">Pindah</button></div>
+    <div class="moveSteps"><button id="goFirst" aria-label="Pindah ke awal">Awal</button><button id="goLeft" aria-label="Maju satu posisi">Kiri</button><button id="goRight" aria-label="Mundur satu posisi">Kanan</button><button id="goLast" aria-label="Pindah ke akhir">Akhir</button></div>
+  </div>
+  <small class="orderTip" id="orderTip"></small>
+</div>
+<div class="editGrid" id="editDetails">
+<div class="mini">
+<canvas id="miniCanvas" width="432" height="768" aria-label="Pratinjau foto yang diedit"></canvas>
+<div class="trialActions">
+<button id="replay">▷ Coba gerakan</button>
+<button id="contextPlay" title="Putar beserta musik dan transisi sebelum dan sesudahnya">▷ Coba transisi</button>
+</div>
+<small id="miniInfo"></small>
+</div>
+<div class="photoFields">
+<div id="replacePanel" hidden>
+  <div class="replaceRow">
+    <img id="replaceThumb" alt="" width="42" height="44">
+    <div class="replaceMeta"><b id="replaceName" dir="auto"></b><small>Urutan dan efek tetap</small></div>
+    <button id="replacePhoto" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17m-5-5 5 5-5 5M21 17H4m5-5-5 5 5 5"/></svg>Ganti foto</button>
+    <input type="file" id="replaceFile" accept="image/*" hidden>
+  </div>
+  <div id="replaceFeedback"><small role="status" id="replaceMessage"></small><button id="undoReplace" type="button" hidden>Urungkan</button></div>
+</div>
+<div class="durationCard">
+<div class="row"><b id="durationTitle">Durasi tampil</b><output id="durationReadout" aria-live="polite"></output></div>
+<div class="unitSwitch" role="group" aria-labelledby="durationTitle">
+<button id="durationAuto" aria-pressed="true">Otomatis</button>
+<button id="durationSec" aria-pressed="false">Detik</button>
+<button id="durationBeat" aria-pressed="false">Ketukan</button>
+</div>
+<div id="secondsBox" hidden>
+<div class="durationInput">
+<button id="shorter" aria-label="Kurangi setengah detik">−</button>
+<label class="durationNumber"><input id="itemSeconds" type="text" inputmode="decimal" aria-label="Durasi dalam detik" maxlength="10" autocomplete="off"><span>detik</span></label>
+<button id="longer" aria-label="Tambah setengah detik">+</button>
+</div>
+<div id="quickTimes" aria-label="Pilihan detik">
+<button value="1">1 dtk</button><button value="2">2 dtk</button><button value="3">3 dtk</button><button value="5">5 dtk</button><button value="10">10 dtk</button>
+</div>
+</div>
+<select id="itemBeats" hidden aria-label="Jumlah ketukan untuk media ini"></select>
+<small id="durationHint"></small>
+<small id="freezeHint" hidden></small>
+</div>
+<div id="cutBox" hidden>
+<div class="row clipHead"><b>Potong klip</b><button id="fullClip">Pakai seluruh video</button></div>
+<small id="cutSummary"></small>
+<label class="row" for="clipStart">Mulai dari <output id="startNumber"></output></label>
+<input type="range" min="0" step=".01" id="clipStart">
+<div id="normalCut"><label class="row" for="clipLength">Durasi klip <output id="lengthNumber"></output></label>
+<input type="range" min=".1" step=".01" id="clipLength"></div>
+<label><input id="clipSound" type="checkbox"> Sertakan suara asli</label>
+<small id="clipNote" role="status"></small>
+</div>
+<label id="itemFit" for="oneFit">Bingkai foto ini</label>
+<select id="oneFit"><option value="default">Ikuti album</option><option value="whole">Tampil utuh · tanpa potong</option><option value="fill">Penuhi bingkai</option><option value="native" hidden>Crop · rasio asli</option></select>
+<small id="oneHint"></small>
+<div class="pair">
+<div><label for="oneMotion">Zoom halus</label><select id="oneMotion"><option value="default">Ikuti album</option><option value="off">Tanpa zoom</option><option value="in">Mendekat</option><option value="out">Menjauh</option></select></div>
+<div><label for="oneArrival">Animasi masuk</label><select id="oneArrival"><option value="default">Ikuti album</option></select></div>
+</div>
+<div id=placeBox><label>Posisi di tumpukan</label><select id=place><option value=-1>Otomatis</option><option value=0>Kiri atas</option><option value=1>Kanan atas</option><option value=2>Kiri bawah</option><option value=3>Kanan bawah</option><option value=4>Tengah</option><option value=5>Layar penuh</option></select></div>
+<div class="row editFoot"><button id="center">Reset foto</button><div class="row"><button id="beforePic" aria-label="Edit sebelumnya">‹</button><button id="afterPic" aria-label="Edit selanjutnya">›</button></div></div>
+</div>
+</div>
+</dialog>
+<dialog id="batchBox" aria-labelledby="batchHeading" aria-describedby="batchWhich">
+  <div class="batchHead">
+    <div><h2 id="batchHeading">Durasi &amp; efek</h2><p id="batchWhich"></p></div>
+    <div id="batchStrip" aria-hidden="true"></div>
+  </div>
+  <div class="batchDuration">
+    <div class="row"><b id="batchTimeLabel">Durasi per media</b><output id="batchReadout"></output></div>
+    <div class="batchModes" role="group" aria-labelledby="batchTimeLabel">
+      <button data-time="keep" aria-pressed="true">Tetap</button>
+      <button data-time="auto" aria-pressed="false">Otomatis</button>
+      <button data-time="seconds" aria-pressed="false">Detik</button>
+      <button data-time="beats" aria-pressed="false">Ketukan</button>
+    </div>
+    <div id="batchTimes" hidden>
+      <label for="batchSeconds">Jumlah detik</label>
+      <div class="batchNumber"><input type="text" id="batchSeconds" inputmode="decimal" autocomplete="off" maxlength="8" aria-describedby="batchError"><span>detik</span></div>
+      <div id="batchQuick"><button value="0.5">0,5 dtk</button><button value="1">1 dtk</button><button value="2">2 dtk</button><button value="3">3 dtk</button><button value="5">5 dtk</button></div>
+    </div>
+    <select id="batchBeats" hidden aria-label="Ketukan per media"></select>
+    <small id="batchNote"></small>
+    <small id="batchClip" hidden>Jika video lebih pendek, frame terakhir ditahan sampai durasi habis.</small>
+  </div>
+  <div class="batchEffects">
+    <div><label for="batchMotion">Zoom halus</label><select id="batchMotion"></select></div>
+    <div><label for="batchArrival">Animasi masuk</label><select id="batchArrival"></select></div>
+  </div>
+  <p class="batchHelp">Pilih <b>Tetap</b> untuk mempertahankan pengaturan masing-masing. Crop dan urutan tidak berubah.</p>
+  <small role="alert" id="batchError"></small>
+  <div class="batchFoot"><button id="cancelBatch">Batal</button><button id="applyBatch" disabled>Terapkan</button></div>
+</dialog>
+<dialog id="deleteCheck" aria-labelledby="deleteQuestion" aria-describedby="deleteNote">
+<h2 id="deleteQuestion">Hapus dari proyek?</h2>
+<p id="deleteNote">File asli di perangkatmu tetap ada. Kamu bisa mengurungkan penghapusan selama pengaturan urutan masih terbuka.</p>
+<div><button id="deleteCancel" autofocus>Batal</button><button id="deleteYes">Hapus</button></div>
+</dialog>
+<template id="font-licenses">
+PlayfairDisplay_700Bold_Italic.ttf
+Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name &quot;Playfair Display&quot;
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Caveat_700Bold.ttf
+Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+BebasNeue_400Regular.ttf
+Copyright © 2010 by Dharma Type.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment. 
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Fraunces_700Bold.ttf
+Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Poppins_700Bold.ttf
+Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+BodoniModa_400Regular_Italic.ttf
+Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org/
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+DMMono_400Regular_Italic.ttf
+Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Nunito_700Bold.ttf
+Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+SpaceGrotesk_400Regular.ttf
+Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</template>
+<script src="./recap-1612ad74a311.js?v=backup01"></script><script src="cadangan.js?v=backup01"></script></body></html>
